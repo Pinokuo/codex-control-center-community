@@ -3,8 +3,8 @@ import { appendFile, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { activityMonitor, completionSettleMs, mergeActivity, reduceActivity } from '../activity.mjs';
-import { accountBilling, classify, executionError, quotaInterrupted, spendingRestriction, statusEvidence } from '../model.mjs';
+import { activityMonitor, completionSettleMs, mergeActivity, reduceActivity } from '../src/activity.mjs';
+import { accountBilling, classify, executionError, quotaInterrupted, spendingRestriction, statusEvidence } from '../src/model.mjs';
 
 const now = Date.now();
 const event = (type, fields = {}, offset = 0) => ({

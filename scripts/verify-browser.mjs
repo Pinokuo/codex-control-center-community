@@ -74,10 +74,10 @@ async function activityFixture(appDir, env) {
   } }) + '\n');
   const older = threads[8];
   const scope = createHash('sha256').update(JSON.stringify(['editor@example.invalid', 'Northstar Demo'])).digest('hex');
-  await mkdir(join(appDir, 'data'));
+  await mkdir(join(appDir, '..', 'data'));
   await writeFile(join(appDir, 'copilot-quota-client.mjs'), `console.log(JSON.stringify({status:'available', used:62.5,
     resetsAt:Date.now()+86_400_000}));`);
-  await writeFile(join(appDir, 'data', 'settings.json'), JSON.stringify({
+  await writeFile(join(appDir, '..', 'data', 'settings.json'), JSON.stringify({
     version: 1, projects: {}, groups: {}, reviews: { [scope]: { [older.cwd.toLowerCase()]: {
       observed: { status: 'billing', at: historicalSeconds, conversation: older.id, turn: older.id },
     } } },
@@ -125,7 +125,7 @@ async function activityFixture(appDir, env) {
 }
 
 async function verify() {
-  const appDir = join(temp, 'app');
+  const appDir = join(temp, 'app', 'src');
   const env = { ...process.env, CONTROL_CENTER_PORT: port };
   for (const name of Object.keys(env).filter(key => /^(ELECTRON_|VSCODE_)/i.test(key))) delete env[name];
   const launch = () => start(process.execPath, ['server.mjs'], { cwd: appDir, stdio: ['ignore', 'ignore', 'inherit'], env });
@@ -140,7 +140,7 @@ async function verify() {
   {
     for (const file of ['server.mjs', 'native.mjs', 'model.mjs', 'settings.mjs', 'reviews.mjs', 'activity.mjs', 'recovery.mjs',
       'copilot.mjs', 'copilot-quota.mjs', 'copilot-quota-client.mjs', 'vscode.mjs', 'workspace.mjs', 'workspace-arrange.ps1', 'workspace-focus.ps1', 'browser-companion', 'public']) {
-      await cp(join(root, file), join(appDir, file), { recursive: true });
+      await cp(join(root, 'src', file), join(appDir, file), { recursive: true });
     }
     fixture = await activityFixture(appDir, env);
     appProcess = launch();

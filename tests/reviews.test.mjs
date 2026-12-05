@@ -3,9 +3,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { classify } from '../model.mjs';
-import { acknowledgeReviews, displayedReview, needsReviewObservation, recordReviewObservations, resetReviewBaselines, reviewObservation } from '../reviews.mjs';
-import { settingsStore } from '../settings.mjs';
+import { classify } from '../src/model.mjs';
+import { acknowledgeReviews, displayedReview, needsReviewObservation, recordReviewObservations, resetReviewBaselines, reviewObservation } from '../src/reviews.mjs';
+import { settingsStore } from '../src/settings.mjs';
 
 function observation(id, status, at = 1, conversation = id) {
   return { id, observed: { status, at, conversation, turn: String(at) } };

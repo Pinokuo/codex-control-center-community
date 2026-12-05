@@ -4,7 +4,7 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { monthlyAllowance } from './copilot-quota.mjs';
 
-const data = new URL('./data/', import.meta.url);
+const data = new URL('../data/', import.meta.url);
 const binding = new URL('copilot-quota.json', data);
 const loginHash = login => createHash('sha256').update('github.com:' + login.toLowerCase()).digest('hex');
 const tokenVariables = new Set(['COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN', 'GH_ENTERPRISE_TOKEN', 'GITHUB_ENTERPRISE_TOKEN']);

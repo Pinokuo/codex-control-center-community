@@ -11,4 +11,4 @@ npm run test:browser
 npm run test:companion
 ```
 
-The browser tests use an isolated layout, synthetic sessions, and a disposable browser profile. The workspace companion test intercepts ChatGPT requests and checks local tab reuse and the VS Code navigation handoff. Neither test sends model prompts. See [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+The browser tests use an isolated layout, synthetic sessions, and a disposable browser profile. The workspace companion test intercepts ChatGPT requests and checks local tab reuse and the VS Code navigation handoff. Neither test sends model prompts. See [SECURITY.md](../SECURITY.md) for private vulnerability reporting.

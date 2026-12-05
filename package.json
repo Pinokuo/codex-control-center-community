@@ -1,9 +1,9 @@
 {
   "name": "codex-control-center",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node src/server.mjs",
     "test": "node --test",
     "test:browser": "node scripts/verify-browser.mjs --accessibility",
     "test:companion": "node scripts/verify-workspace.mjs"

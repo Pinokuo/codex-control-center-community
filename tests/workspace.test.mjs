@@ -3,9 +3,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { browserBounds, chatgptLink, dashboardOrigin, validWorkspaceLayout, workspaceDefaults } from '../browser-companion/protocol.mjs';
-import { companion } from '../browser-companion/worker.mjs';
-import { settingsStore } from '../settings.mjs';
+import { browserBounds, chatgptLink, dashboardOrigin, validWorkspaceLayout, workspaceDefaults } from '../src/browser-companion/protocol.mjs';
+import { companion } from '../src/browser-companion/worker.mjs';
+import { settingsStore } from '../src/settings.mjs';
 
 const id = '00000000-0000-4000-8000-000000000052';
 const regular = 'https://chatgpt.com/c/' + id;

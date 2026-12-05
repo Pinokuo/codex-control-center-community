@@ -152,7 +152,7 @@ export async function readSnapshot({ connectNative = connect, trace } = {}) {
     }
   }
   try {
-    await observe('initialize', () => request('initialize', { clientInfo: { name: 'codex_control_center', title: 'Codex Control Center', version: '1.0.0-rc.1' } }));
+    await observe('initialize', () => request('initialize', { clientInfo: { name: 'codex_control_center', title: 'Codex Control Center', version: '1.0.0-rc.2' } }));
     notify('initialized');
     const accountRead = () => request('account/read', { refreshToken: false });
     const accountBefore = await observe('account-before', accountRead).catch(() => null);

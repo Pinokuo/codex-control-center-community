@@ -3,8 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { confirmManualRecovery, manualRecoveryState, observeManualRecovery, recoveryScheduler, recoveryState, simulatedDispatch } from '../recovery.mjs';
-import { settingsStore } from '../settings.mjs';
+import { confirmManualRecovery, manualRecoveryState, observeManualRecovery, recoveryScheduler, recoveryState, simulatedDispatch } from '../src/recovery.mjs';
+import { settingsStore } from '../src/settings.mjs';
 
 const uuid = n => '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
 const rate = { ordinary: true, spending: false, fiveHours: { used: 25 }, week: { used: 63 } };

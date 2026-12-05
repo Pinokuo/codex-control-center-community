@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
-import { copilotAgentEvents, copilotAgentStatus, copilotJournal, copilotMonitor } from '../copilot.mjs';
-import { groupThreads } from '../model.mjs';
-import { settingsStore } from '../settings.mjs';
+import { copilotAgentEvents, copilotAgentStatus, copilotJournal, copilotMonitor } from '../src/copilot.mjs';
+import { groupThreads } from '../src/model.mjs';
+import { settingsStore } from '../src/settings.mjs';
 
 const id = '00000000-0000-4000-8000-000000000051';
 const agent = { extensionId: { value: 'GitHub.copilot-chat' } };

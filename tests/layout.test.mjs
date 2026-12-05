@@ -3,9 +3,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { appendProjects, defaults, moveProject, sortProjects } from '../public/layout.mjs';
-import { settingsStore, validLayoutPatch } from '../settings.mjs';
-import { editorUri } from '../vscode.mjs';
+import { appendProjects, defaults, moveProject, sortProjects } from '../src/public/layout.mjs';
+import { settingsStore, validLayoutPatch } from '../src/settings.mjs';
+import { editorUri } from '../src/vscode.mjs';
 
 function project(id, props = {}) {
   return { id, name: id, status: 'completed', prefs: { priority: 'normal', hold: false },

@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
-import { companionId, companionProtocol, dashboardOrigins, workspaceDefaults } from '../browser-companion/protocol.mjs';
+import { companionId, companionProtocol, dashboardOrigins, workspaceDefaults } from '../src/browser-companion/protocol.mjs';
 
 const root = join(import.meta.dirname, '..');
 const temp = await mkdtemp(join(tmpdir(), 'ccc-workspace-ui-'));
 const outdated = process.argv.includes('--outdated-companion');
 const dashboardOrigin = dashboardOrigins[0];
-const extension = outdated ? join(temp, 'companion') : join(root, 'browser-companion');
+const extension = outdated ? join(temp, 'companion') : join(root, 'src', 'browser-companion');
 const edge = join(process.env['ProgramFiles(x86)'], 'Microsoft', 'Edge', 'Application', 'msedge.exe');
 const url = 'https://chatgpt.com/c/00000000-0000-4000-8000-000000000033';
 const projectUrl = url.replace('/c/', '/g/g-p-fixture/c/');
@@ -34,15 +34,15 @@ async function until(check, explanation) {
 try {
   await mkdir(linked);
   if (outdated) {
-    await cp(join(root, 'browser-companion'), extension, { recursive: true });
+    await cp(join(root, 'src', 'browser-companion'), extension, { recursive: true });
     const workerPath = join(extension, 'worker.mjs');
     await writeFile(workerPath, (await readFile(workerPath, 'utf8')).replace('protocol: companionProtocol, ', ''));
   }
-  const appDir = join(temp, 'dashboard');
-  await mkdir(join(appDir, 'data'), { recursive: true });
+  const appDir = join(temp, 'dashboard', 'src');
+  await mkdir(join(appDir, '..', 'data'), { recursive: true });
   for (const file of ['server.mjs', 'native.mjs', 'settings.mjs', 'model.mjs', 'activity.mjs', 'reviews.mjs', 'recovery.mjs',
     'copilot.mjs', 'copilot-quota.mjs', 'copilot-quota-client.mjs', 'vscode.mjs', 'workspace.mjs', 'workspace-arrange.ps1', 'browser-companion', 'public']) {
-    await cp(join(root, file), join(appDir, file), { recursive: true });
+    await cp(join(root, 'src', file), join(appDir, file), { recursive: true });
   }
   await writeFile(join(appDir, 'native.mjs'), 'export async function readSnapshot() { return ' + JSON.stringify({
     threads: [{ id: 'editor-fixture', cwd: linked, name: 'Isolated workspace', availability: 'unknown', updatedAt: 1 }],

@@ -20,7 +20,7 @@ const port = Number(process.env.CONTROL_CENTER_PORT || 4178);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid CONTROL_CENTER_PORT');
 const host = '127.0.0.1:' + port;
 const origin = 'http://' + host;
-const settings = settingsStore(join(import.meta.dirname, 'data', 'settings.json'));
+const settings = settingsStore(join(import.meta.dirname, '..', 'data', 'settings.json'));
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/styles.css', ['styles.css', 'text/css']],

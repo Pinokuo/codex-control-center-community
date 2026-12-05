@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { availabilityFor, canUseLocalDuringOutage, classify, crossProcessBlocker, defaults, groupThreads, localDirectory, recovery, reviewRecovery, selectProjectTask, spendingRestriction, statusEvidence } from '../model.mjs';
-import { displayName, settingsStore } from '../settings.mjs';
-import { sortProjects } from '../public/layout.mjs';
+import { availabilityFor, canUseLocalDuringOutage, classify, crossProcessBlocker, defaults, groupThreads, localDirectory, recovery, reviewRecovery, selectProjectTask, spendingRestriction, statusEvidence } from '../src/model.mjs';
+import { displayName, settingsStore } from '../src/settings.mjs';
+import { sortProjects } from '../src/public/layout.mjs';
 
 const quotaTurn = { status: 'failed', error: { codexErrorInfo: 'usageLimitExceeded' } };
 const completed = { status: 'completed', error: null };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { copilotQuotaMonitor, monthlyAllowance } from '../copilot-quota.mjs';
+import { copilotQuotaMonitor, monthlyAllowance } from '../src/copilot-quota.mjs';
 
 const now = Date.parse('2026-12-05T00:00:00Z');
 const reset = Date.parse('2027-01-01T00:00:00Z');

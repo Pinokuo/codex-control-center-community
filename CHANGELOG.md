@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.2
+
+- Added local README navigation graphics and a prominent optional support link.
+- Organized application code in `src/`, tests in `tests/`, and guides in `docs/`.
+
 ## 1.0.0-rc.1
 
 - First public release candidate for Windows. The dashboard combines Codex and supported local VS Code Copilot activity with graphical quota and reset information.

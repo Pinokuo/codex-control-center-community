@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readSnapshot } from '../native.mjs';
+import { readSnapshot } from '../src/native.mjs';
 
 const account = { userId: 'fixture-user', account: { type: 'chatgpt', email: 'fixture@example.invalid' },
   workspaceRouting: { chatgptAccountId: 'fixture-workspace' } };
@@ -71,7 +71,7 @@ test('Windows npm launcher is discovered without invoking a command shell', asyn
   const { mkdir, mkdtemp, rm, writeFile } = await import('node:fs/promises');
   const { join, dirname } = await import('node:path');
   const { tmpdir } = await import('node:os');
-  const { codexCommand } = await import('../native.mjs');
+  const { codexCommand } = await import('../src/native.mjs');
   const folder = await mkdtemp(join(tmpdir(), 'ccc-npm-discovery-'));
   try {
     const launcher = join(folder, 'node_modules', '@openai', 'codex', 'bin', 'codex.js');
