@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Control Center</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="/"><span aria-hidden="true" class="mark">›_</span> Codex Control Center</a>
+      <div class="top-actions">
+        <a href="http://127.0.0.1:4173" target="_blank" rel="noopener noreferrer">Session Viewer ↗</a>
+        <button id="workspace-layout" type="button">Workspace layout</button>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section aria-labelledby="overview">
+      <div class="section-heading">
+        <h1 id="overview">Workspace overview</h1>
+        <div class="connection">
+          <span id="connection" class="badge unknown">Connecting</span>
+          <span id="last-refresh"></span>
+          <span id="next-refresh" role="status">Refreshing…</span>
+        </div>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <p class="notice" id="notice" hidden></p>
+    </section>
+    <div id="quota-sticky" class="quota-sticky" aria-hidden="true" hidden><div id="quota-strip" class="quota-strip"></div></div>
+    <section class="projects" aria-labelledby="projects-heading">
+      <div class="project-header">
+        <div class="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <span id="count" class="muted"></span>
+        </div>
+        <div class="recovery-bar">
+          <p id="recovery-mode" class="secondary">Checking recovery settings…</p>
+          <button id="recovery-experiment" type="button" aria-describedby="recovery-mode" disabled>Show eligibility preview</button>
+          <button id="recovery-pause" type="button" aria-describedby="recovery-mode" disabled>Global pause</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search projects or conversations" aria-label="Search projects or conversations">
+        <select id="account-filter" aria-label="Filter by account availability"></select>
+        <select id="provider-filter" aria-label="Filter by provider">
+          <option value="">All providers</option>
+          <option value="codex">Codex</option>
+          <option value="copilot">Copilot</option>
+        </select>
+        <label class="secondary"><input id="show-hidden" type="checkbox"> Show hidden projects</label>
+        <label class="secondary"><input id="unreviewed-only" type="checkbox"> Unreviewed updates</label>
+        <label class="secondary"><input id="stale-only" type="checkbox"> Stale monitoring</label>
+        <button id="review-all" type="button" disabled>Mark all as reviewed</button>
+        <div class="layout-controls" role="group" aria-label="Project layout">
+          <label>Sort <select id="project-sort" disabled></select></label>
+          <label>Columns <select id="project-columns" disabled></select></label>
+          <label>Density <select id="project-density" disabled></select></label>
+        </div>
+      </div>
+      <div id="legend" role="group" aria-label="Task status legend and filters"></div>
+      <div id="projects" class="grid"></div>
+    </section>
+    <p class="footnote">Stale status shows the last verified activity. Copilot status comes from local VS Code records. <a href="https://buymeacoffee.com/researchannotator" target="_blank" rel="noopener noreferrer">Support Pino ↗</a></p>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="dialog-close" type="button">Close</button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

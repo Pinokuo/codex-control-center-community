@@ -1,0 +1,25 @@
+/data/
+/dashboard.png
+/screenshots/
+/logs/
+/tmp/
+/node_modules/
+
+# Local Codex state and credentials
+.codex/
+auth.json
+credentials.json
+.env
+.env.*
+*.pem
+*.key
+*.jsonl
+*.log
+*.tmp
+*.db
+*.db-*
+*.sqlite*
+
+# Windows-generated files
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Control Center Workspace Companion",
+  "version": "1.0.0",
+  "description": "Find and focus linked ChatGPT tabs for the local Control Center.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtr3FlLQXSXr94XERM5jEnt3nP4YVT8TmJikUKOg5jb9/JI/WpdrHGy8y8OOBBDp1UDFm6CN9nHWcuMRaxmFDBL2OLgp8parEOVN9y6M0SscL5U6oWrD2Wb33hvV1W1e4vYHRolYlvhYkPSk2tljebNVpwt3qVoMSEdkvsSmFkcI7GX873ABnnThB+s7Fh/taavleZkHZJdK5IplKcexkJhYlq6PdXvCNiNECuXh21j1SvtIEd4RDFAyF3mt3+ryDPS7gmSHuDULow0HC0d08rP39EfKumvI/y+TJK0EEezlPwaNW7Qg4LavYjOHjPRdY2uGR11UnhZmULtj9SYhSOwIDAQAB",
+  "permissions": [
+    "system.display"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1/*"
+    ]
+  },
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "incognito": "not_allowed",
+  "version_name": "1.0.0-rc.1"
+}

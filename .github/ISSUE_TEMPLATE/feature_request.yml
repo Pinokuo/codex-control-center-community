@@ -1,0 +1,10 @@
+name: Feature request
+description: Explain a problem and suggest a change
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and proposed behavior
+      description: Describe the workflow using fictional project and account details.
+    validations:
+      required: true

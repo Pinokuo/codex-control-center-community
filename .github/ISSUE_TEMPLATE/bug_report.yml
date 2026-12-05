@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible dashboard problem
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Control Center release and Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected behavior, and actual behavior
+      description: Use synthetic paths and accounts. Leave out raw screenshots, URLs, histories, tokens, and settings files.
+    validations:
+      required: true

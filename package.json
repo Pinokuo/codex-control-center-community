@@ -1,0 +1,23 @@
+{
+  "name": "codex-control-center",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "test:browser": "node scripts/verify-browser.mjs --accessibility",
+    "test:companion": "node scripts/verify-workspace.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2"
+  },
+  "optionalDependencies": {
+    "@microsoft/copilot-sdk": "2.0.8"
+  },
+  "license": "MIT",
+  "author": "Pino (Pinokuo)",
+  "engines": {
+    "node": ">=24"
+  }
+}
